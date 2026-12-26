@@ -7,12 +7,18 @@ const postRoutes = require("./Controllers/postController");
 
 const app = express();
 
-const allowedOrigins = (
-  process.env.CLIENT_URL || "http://localhost:5173,http://localhost:3000"
-)
+const defaultOrigins = [
+  "https://3w-assignment-rho.vercel.app",
+  "http://localhost:5173",
+  "http://localhost:3000",
+];
+
+const envOrigins = (process.env.CLIENT_URL || "")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
+
+const allowedOrigins = Array.from(new Set([...defaultOrigins, ...envOrigins]));
 
 app.set("trust proxy", 1);
 app.use(express.json({ limit: "10mb" }));
